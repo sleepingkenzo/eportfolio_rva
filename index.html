@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kyle A. Romero | GE ELEC 8 E-Portfolio · Ripple Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        :root {
+            --deep-burgundy: #2c1810;
+            --clay: #c17a5d;
+            --warm-sand: #f4e6d8;
+            --soft-cream: #fffaf5;
+            --ink: #2b2b2b;
+            --terracotta: #d95f3b;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.03);
+            --shadow-md: 0 20px 30px -12px rgba(0,0,0,0.15);
+            --shadow-hover: 0 30px 40px -15px rgba(0,0,0,0.25);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+            line-height: 1.55;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Custom cursor */
+        .cursor-ripple {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: rgba(217, 95, 59, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.1s, height 0.1s;
+        }
+
+        .ripple-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 95, 59, 0.25), rgba(193, 122, 93, 0.1), transparent);
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleExpand 0.8s ease-out forwards;
+        }
+
+        @keyframes rippleExpand {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(8); opacity: 0; }
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #fff0e6, #ffe8dc, #fae4d4);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                        rgba(217, 95, 59, 0.12) 0%, 
+                        rgba(193, 122, 93, 0.06) 40%,
+                        rgba(255, 250, 245, 0) 70%);
+            pointer-events: none;
+        }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 250, 245, 0.2);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(217, 95, 59, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--deep-burgundy);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            padding: 0.4rem 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--terracotta);
+            border-radius: 3px;
+            transition: width 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--terracotta);
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            padding: 3rem 0 2rem;
+        }
+
+        .hero-text {
+            flex: 2;
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            font-style: italic;
+            color: var(--deep-burgundy);
+        }
+
+        .hero-text .subhead {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--terracotta);
+            border-left: 3px solid var(--terracotta);
+            padding-left: 1rem;
+            margin: 0.5rem 0 1.2rem;
+        }
+
+        .photo-frame {
+            flex: 1;
+            background: rgba(255, 248, 240, 0.7);
+            
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover { transform: translateY(-5px); }
+
+        .photo-placeholder {
+            background: #d9c7b8;
+            
+            border-radius: 24px;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fixed image styling - SHOWS FULL IMAGE without cropping */
+        .profile-image {
+            width: 100%;
+            height: auto;
+            max-height: 280px;
+            object-fit: contain;
+            background: #ffffff;
+            object-position: center;
+            display: block;
+        }
+
+        .photo-placeholder.has-image {
+            padding: 0;
+            background: #c9b6a4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-placeholder.has-image .camera-icon,
+        .photo-placeholder.has-image .photo-icon,
+        .photo-placeholder.has-image p {
+            display: none;
+        }
+
+        .photo-icon {
+            font-size: 4rem;
+            color: #9b7b64;
+        }
+
+        .camera-icon {
+            font-size: 1.3rem;
+            color: #a57c62;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            font-weight: 600;
+            font-style: italic;
+            border-left: 6px solid var(--terracotta);
+            padding-left: 1.2rem;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--deep-burgundy);
+        }
+
+        .exp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .exp-card, .output-block, .feedback-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            padding: 1.6rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(193, 122, 93, 0.2);
+        }
+
+        .exp-card:hover, .output-block:hover, .feedback-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px dashed var(--clay);
+        }
+
+        .output-icon { font-size: 2rem; }
+
+        .output-title h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .output-title p {
+            font-size: 0.85rem;
+            color: #6b5a4e;
+        }
+
+        .reflection {
+            background: rgba(250, 243, 236, 0.85);
+            padding: 1rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--terracotta);
+        }
+
+        .btn-drive {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--terracotta);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-drive i {
+            font-size: 1rem;
+        }
+
+        .btn-drive:hover {
+            transform: translateY(-2px);
+            background: var(--deep-burgundy);
+        }
+
+        .feedback-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feedback-card {
+            flex: 1 1 260px;
+            border-top: 4px solid var(--terracotta);
+        }
+
+        .feedback-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .thankyou-box {
+            background: var(--deep-burgundy);
+            color: var(--warm-sand);
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            transition: transform 0.2s;
+        }
+
+        .thankyou-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .about-me {
+            background: rgba(243, 237, 231, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin: 1.5rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        footer {
+            background: rgba(44, 24, 16, 0.85);
+            backdrop-filter: blur(8px);
+            color: #f0e2d6;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f1e4db;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #8b5a42;
+            margin-top: 0.8rem;
+            margin-right: 0.4rem;
+        }
+
+        .takeaway-box {
+            background: rgba(247, 239, 233, 0.85);
+            border-radius: 24px;
+            padding: 1.2rem 1.8rem;
+            margin: 1rem 0 2rem;
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s ease, transform 0.6s ease;
+        }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        .animate-left { opacity: 0; transform: translateX(-30px); transition: 0.6s; }
+        .animate-left.visible { opacity: 1; transform: translateX(0); }
+        .animate-right { opacity: 0; transform: translateX(30px); transition: 0.6s; }
+        .animate-right.visible { opacity: 1; transform: translateX(0); }
+        .animate-scale { opacity: 0; transform: scale(0.95); transition: 0.5s; }
+        .animate-scale.visible { opacity: 1; transform: scale(1); }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor-ripple, .ripple-container { display: none; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text .subhead { border-left: none; text-align: center; }
+            .section-title { font-size: 1.8rem; }
+            .nav-links { gap: 1rem; }
+            .container { padding: 0 1.2rem; }
+            .profile-image {
+                max-height: 240px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-ripple" id="cursorRipple"></div>
+<div class="ripple-container" id="rippleContainer"></div>
+<div class="animated-bg" id="animatedBg"></div>
+
+<nav class="nav-bar">
+    <div class="logo">🎭 Kyle A. Romero</div>
+    <ul class="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#outputs" class="nav-link">Outputs</a></li>
+        <li><a href="#feedback" class="nav-link">Feedback</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <section id="home">
+        <div class="hero">
+            <div class="hero-text animate-on-scroll">
+                <h1>Kyle A. Romero</h1>
+                <div class="subhead">GE ELEC 8 · Reading in Visual Art — Theater</div>
+                <p>This e-portfolio contains my outputs, reflections, and activities in Reading Visual Arts. It shows the things I learned throughout the subject, including analyzing artworks, films, and class discussions.</p>
+                <!-- <p>An e-portfolio of my journey through theater and visual arts: insights, outputs, reflections, and growth. This collection captures my experience in the subject — from analyzing theatrical elements to examining Joey Velasco's documentary and collaborative discussion papers.</p> -->
+                <p style="margin-top: 1rem;"><i class="fas fa-theater-masks"></i> “Art enables us to find ourselves and lose ourselves at the same time.” — Thomas Merton</p>
+            </div>
+            <div class="photo-frame animate-scale">
+                <div class="photo-placeholder" id="photoPlaceholder">
+                    <i class="fas fa-user-circle photo-icon"></i>
+                    <i class="fas fa-camera camera-icon"></i>
+                    <p style="font-weight: 500; margin-top: 0.5rem;">📸 your photo here</p>
+                    <p style="font-size: 0.7rem;">(place "profile.jpg" in same folder)</p>
+                </div>
+                <p style="margin-top: 0.5rem;">Kyle A. Romero · BSIT 2A</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title animate-on-scroll"><i class="fas fa-mask"></i> My learning experience</h2>
+        <div class="exp-grid">
+            <div class="exp-card animate-left">
+                <i class="fas fa-lightbulb"></i>
+                <h3>✨ Positive highlights</h3>
+                <p>Exploring theater genres (tragedy, comedy, absurdism) gave me a fresh lens. Watching <strong>"Sa Kambas ng Lipunan"</strong> made me realize art magnifies forgotten realities. Groupwork on the Discussion Paper shaped my research skills.</p>
+                <span class="badge">Documentary analysis</span>
+                <span class="badge">Theater classification</span>
+            </div>
+            <div class="exp-card animate-right">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>🎯 Challenges & growth</h3>
+                <p>Terminology like proscenium and asymmetrical balance felt overwhelming at first. Analyzing the documentary required deeper social critique. Balancing multiple outputs improved my time management.</p>
+                <span class="badge">critical thinking</span>
+                <span class="badge">art analysis</span>
+            </div>
+        </div>
+        <div class="takeaway-box animate-on-scroll">
+            <p><strong>📌 Overall takeaway:</strong> visual elements like color, shape, and composition can communicate deeper meanings and emotions.</p>
+        </div>
+    </section>
+
+    <section id="outputs">
+        <h2 class="section-title animate-on-scroll"><i class="fas fa-folder-open"></i> My outputs & reflections</h2>
+
+        <!-- Output 1: Theater Presentation / PPT -->
+        <div class="output-block animate-on-scroll">
+            <div class="output-header">
+                <div class="output-icon">🎭</div>
+                <div class="output-title">
+                    <h3>Theater Reporting · PowerPoint Presentation</h3>
+                    <p>Elements of theater · Principles of balance · Classifications of drama</p>
+                </div>
+            </div>
+            <div class="output-body">
+                <p><strong>About this work:</strong> Collaborative presentation covering the origins of theater (Greek theatron), elements (audience, performers, director, theater space, design aspects, script), principles of theatrical balance (symmetrical, asymmetrical, variety, unity), and drama genres from tragedy to absurd theater. Includes Philippine and international examples.</p>
+                <div class="reflection">
+                    <i class="fas fa-pen-fancy"></i> <strong>Individual reflection:</strong> Working on this presentation helped me internalize that theater is a living art. The section on "asymmetrical balance" and "unity" changed how I see stage compositions. Group collaboration also sharpened my research skills.
+                </div>
+                <a href="https://drive.google.com/file/d/1X5yLb79wyoi2qyL1IA0eAyZC58uE99IC/view?usp=sharing" target="_blank" class="btn-drive">
+                    <i class="fab fa-google-drive"></i> Open in Google Drive
+                </a>
+            </div>
+        </div>
+
+        <!-- Output 2: Discussion Paper -->
+        <div class="output-block animate-on-scroll">
+            <div class="output-header">
+                <div class="output-icon">📄</div>
+                <div class="output-title">
+                    <h3>Theater Discussion Paper</h3>
+                    <p>Philippine theater as national resilience · Ethical analysis</p>
+                </div>
+            </div>
+            <div class="output-body">
+                <p><strong>About this work:</strong> Group discussion paper arguing that contemporary Philippine theater is a pillar of social transformation. We analyzed production trends (76→92), "Revenge Theater", and accessibility initiatives like CCP Pasinaya (60k attendees). Ethical frameworks: Deontology (RA 10066), Utilitarianism, and Filipino virtue ethics (kapwa, pagmamalasakit).</p>
+                <div class="reflection">
+                    <i class="fas fa-pen-fancy"></i> <strong>Individual reflection:</strong> This paper deepened my understanding of theater as civic infrastructure. Writing the ethical analysis section taught me that arts funding is a moral duty, not just a luxury. I also learned to articulate why accessible theater matters for communities.
+                </div>
+                <a href="https://drive.google.com/file/d/1Ubx4s4xaKew7XyAl079WgJsylmL0-LCg/view?usp=sharing" target="_blank" class="btn-drive">
+                    <i class="fab fa-google-drive"></i> Open in Google Drive
+                </a>
+            </div>
+        </div>
+
+        <!-- Output 3: Documentary Analysis (Reflection) -->
+        <div class="output-block animate-on-scroll">
+            <div class="output-header">
+                <div class="output-icon">🎬</div>
+                <div class="output-title">
+                    <h3>Documentary Analysis: "Sa Kambas ng Lipunan"</h3>
+                    <p>Joey Velasco · Visual storytelling, poverty, and children's innocence</p>
+                </div>
+            </div>
+            <div class="output-body">
+                <p><strong>About this work:</strong> A reflective analysis of Joey Velasco's documentary that follows children living in extreme poverty. The reflection highlights the accuracy of Velasco's approach — not relying on statistics but on lived experience. It discusses a moving scene where a child imagines dressing Jesus, emphasizing innocence and invisible suffering.</p>
+                <div class="reflection">
+                    <i class="fas fa-pen-fancy"></i> <strong>Individual reflection:</strong> This documentary left a mark on me. "Joey Velasco did not base his work on pure internet statistics — he experienced and witnessed." That lesson stuck: genuine art requires empathy and first-hand understanding. Art can make invisible things visible.
+                </div>
+                <a href="https://drive.google.com/file/d/18R9Cdy6P0noOOd4G2vYoBCRSkO3dKkAM/view?usp=sharing" target="_blank" class="btn-drive">
+                    <i class="fab fa-google-drive"></i> Open in Google Drive
+                </a>
+            </div>
+        </div>
+
+        <!-- Optional: Link to main folder -->
+        <div style="text-align: center; margin: 1.5rem 0;">
+            <a href="https://drive.google.com/drive/folders/1FUQyDuhFO4l59hiuD5XdJxuDeeFHewhi?usp=sharing" target="_blank" class="btn-drive" style="background: var(--deep-burgundy);">
+                <i class="fas fa-folder-open"></i> View All Files in Google Drive Folder
+            </a>
+        </div>
+    </section>
+
+    <section id="feedback">
+        <h2 class="section-title animate-on-scroll"><i class="fas fa-comment-dots"></i> Feedback to Instructor</h2>
+        <div class="feedback-flex">
+            <div class="feedback-card animate-left">
+                <h4><i class="fas fa-chalkboard"></i> Clear & organized</h4>
+                <p>Ma'am Jhonna structured the course from basic elements to advanced analysis. Her organized approach made complex topics digestible.</p>
+            </div>
+            <div class="feedback-card animate-left">
+                <h4><i class="fas fa-heart"></i> Supportive & motivating</h4>
+                <p>I was honestly surprised by how approachable and friendly she was during sync sessions. It was very different from what I expected, and her passion for visual arts made the class feel more engaging and comfortable.</p>
+            </div>
+            <div class="feedback-card animate-right">
+                <h4><i class="fas fa-file-alt"></i> Meaningful tasks</h4>
+                <p>Outputs demanded critical thinking and personal reflection — not rote memorization. The documentary analysis pushed me to connect art with social reality.</p>
+            </div>
+            <div class="feedback-card animate-right">
+                <h4><i class="fas fa-star"></i> Suggestion</h4>
+                <p>Maybe incorporate a short live theater viewing. Overall, Ma'am Jhonna exceeded expectations — a model educator for future teachers.</p>
+            </div>
+        </div>
+        <div class="thankyou-box animate-scale">
+            <p><i class="fas fa-quote-left"></i> Thank you, Ma'am Jhonna, for making GE ELEC 8 one of the most enriching subjects this semester. Your guidance shaped how I view theater as a mirror of society.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title animate-on-scroll"><i class="fas fa-user-astronaut"></i> About me</h2>
+        <div class="about-me animate-on-scroll">
+            <div class="about-text">
+                <h3>Kyle A. Romero</h3>
+                <p>BS Information Technology 2A · Camarines Norte State College</p>
+               <p>As a tech student, I didn’t expect to enjoy Reading Visual Arts this much, but it helped me appreciate the meaning and emotions behind artworks, films, and performances in a more personal way.</p>
+                <p style="margin-top: 0.8rem;"><i class="fas fa-envelope"></i> romerokylejacoba@gmail.com</p>
+            </div>
+            <div style="font-size: 2.8rem; background: #e2d2c6; width: 85px; height: 85px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-feather-alt"></i>
+            </div>
+        </div>
+    </section>
+
+    <hr style="margin: 1.5rem 0; border: 0; height: 1px; background: linear-gradient(to right, #e0cfc2, transparent);">
+    <p style="text-align: center; font-size: 0.8rem; margin-bottom: 2rem;">📁 All outputs stored in Google Drive · No copyright infringement intended.</p>
+</main>
+
+<footer>
+    <p>🎭 Kyle A. Romero · GE ELEC 8 (Reading in Visual Art — Theater) · E-Portfolio</p>
+    <p style="margin-top: 0.5rem;">Instructor: Ma'am Jhonna D. Alcantara, LPT | Camarines Norte State College</p>
+    <p style="margin-top: 0.8rem; font-size: 0.75rem;">Original reflections and analysis | For educational showcase only</p>
+</footer>
+
+<script>
+    // Load and display profile image - FULL IMAGE VISIBLE (no cropping)
+    const img = new Image();
+    img.onload = function() {
+        const placeholder = document.getElementById('photoPlaceholder');
+        // Clear the placeholder
+        placeholder.innerHTML = '';
+        placeholder.classList.add('has-image');
+        
+        // Create image element
+        const profileImg = document.createElement('img');
+        profileImg.src = 'profile.jpg';
+        profileImg.alt = 'Kyle A. Romero';
+        profileImg.classList.add('profile-image');
+        
+        placeholder.appendChild(profileImg);
+    };
+    img.onerror = function() {
+        // Image not found - keep placeholder text
+        console.log('Profile image not found. Please add profile.jpg to the same folder as this HTML file.');
+    };
+    img.src = 'profile.jpg';
+
+    // ========== CURSOR RIPPLE EFFECT ==========
+    const cursorRipple = document.getElementById('cursorRipple');
+    const rippleContainer = document.getElementById('rippleContainer');
+    
+    function createRipple(x, y) {
+        const ripple = document.createElement('div');
+        ripple.classList.add('ripple');
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        rippleContainer.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 800);
+    }
+    
+    if (window.innerWidth > 768) {
+        let lastX = 0, lastY = 0;
+        document.addEventListener('mousemove', (e) => {
+            cursorRipple.style.left = e.clientX + 'px';
+            cursorRipple.style.top = e.clientY + 'px';
+            const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+            if (dist > 15) {
+                createRipple(e.clientX, e.clientY);
+                lastX = e.clientX;
+                lastY = e.clientY;
+            }
+        });
+        document.addEventListener('click', (e) => createRipple(e.clientX, e.clientY));
+    } else {
+        cursorRipple.style.display = 'none';
+    }
+
+    // ========== INTERACTIVE BACKGROUND ==========
+    const bgElement = document.getElementById('animatedBg');
+    document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        bgElement.style.setProperty('--mouse-x', `${x}%`);
+        bgElement.style.setProperty('--mouse-y', `${y}%`);
+    });
+
+    // ========== SCROLL ANIMATIONS ==========
+    const animatedElements = document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale');
+    
+    function checkScroll() {
+        animatedElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 70 && rect.bottom > 50) {
+                el.classList.add('visible');
+            } else {
+                el.classList.remove('visible');
+            }
+        });
+    }
+    
+    // ========== ACTIVE NAVIGATION ==========
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    function updateActiveNav() {
+        let current = '';
+        const scrollPosition = window.scrollY + 150;
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+            if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        if (window.scrollY < 80) current = 'home';
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            const href = link.getAttribute('href').substring(1);
+            if (href === current) link.classList.add('active');
+        });
+    }
+    
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                checkScroll();
+                updateActiveNav();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+    
+    window.addEventListener('resize', () => {
+        checkScroll();
+        updateActiveNav();
+    });
+    
+    setTimeout(() => {
+        checkScroll();
+        updateActiveNav();
+    }, 100);
+</script>
+</body>
+</html>
